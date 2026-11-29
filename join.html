@@ -208,7 +208,7 @@
         <button type="button" class="chip on" data-c="m" aria-pressed="true">מייל</button>
       </div>
       <div class="hint">אפשר לבחור יותר מערוץ אחד.</div><div class="err">נא לבחור לפחות ערוץ אחד</div></div>
-      <label class="chk" id="waok" style="display:none"><input type="checkbox" id="wc"> אני מאשר לקבל התראות בוואטסאפ למספר שמסרתי</label>
+      <label class="chk" id="waok"><input type="checkbox" id="wc" aria-describedby="channel-consent-error"> אני מאשר לקבל התראות בערוצי התקשורת שבחרתי: וואטסאפ, טלגרם ו/או מייל</label><div class="err" id="channel-consent-error" style="display:none">נא לאשר קבלת התראות בערוצים שבחרת</div>
     </section>
     <section class="form-section" aria-labelledby="activity-title">
     <h2 id="activity-title">תחומי פעילות ומעקב</h2>
@@ -307,8 +307,8 @@ var cos=document.getElementById('cos');
 function addRow(){var d=document.createElement('div');d.className='co-row';d.innerHTML='<input type="text" placeholder="למשל: 515447423" aria-label="מספר חברה או שם"><button type="button" title="הסרה" aria-label="הסרה">×</button>';d.querySelector('button').onclick=function(){d.remove();};cos.appendChild(d);}
 addRow();addRow();
 document.getElementById('addco').onclick=addRow;
-function syncWa(){var on=!!document.querySelector('#ch .chip[data-c=w].on');document.getElementById('waok').style.display=on?'flex':'none';}
-document.querySelectorAll('#ch .chip').forEach(function(c){c.onclick=function(){c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'));syncWa();};});
+
+document.querySelectorAll('#ch .chip').forEach(function(c){c.onclick=function(){c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'));};});
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true;
  document.querySelectorAll('[data-req]').forEach(function(f){var i=f.querySelector('input');var v=i.value.trim();var bad=!v;
@@ -317,8 +317,9 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true
   f.classList.toggle('bad',bad);i.setAttribute('aria-invalid',String(bad));if(bad)ok=false;});
  var bz=accBiz.get();document.getElementById('bizf').classList.toggle('bad',!bz.length);if(!bz.length)ok=false;
  var chs=[].map.call(document.querySelectorAll('#ch .chip.on'),function(c){return c.dataset.c;});document.getElementById('chf').classList.toggle('bad',!chs.length);if(!chs.length)ok=false;
+ var channelOk=document.getElementById('wc').checked;document.getElementById('channel-consent-error').style.display=channelOk?'none':'block';if(!channelOk)ok=false;
  var tOk=document.getElementById('tc').checked;document.getElementById('te').style.display=tOk?'none':'block';if(!tOk)ok=false;
- if(!ok){var b=document.querySelector('.bad,#te[style*=block]');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(!ok){var b=document.querySelector('.bad,#channel-consent-error[style*=block],#te[style*=block]');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return;}
  var body={action:'signup',website:document.querySelector('[name=website]').value,
   full_name:document.getElementById('n').value.trim(),business:document.getElementById('b').value.trim(),
   phone:document.getElementById('p').value.replace(/\D/g,''),email:document.getElementById('e').value.trim(),
