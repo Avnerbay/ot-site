@@ -163,7 +163,7 @@
         <div class="stat"><b id="ecnt">0</b><small>התראות בשבוע האחרון</small></div>
       </div>
       <div id="list"></div>
-      <div class="legend">⭐ חברה מסומנת בכוכב – משלוח מידע מותאם אישית.</div>
+      <div class="legend">★ כוכב אדום מלא: חברה מסומנת למידע מותאם אישית. ☆ כוכב חלול: לא מסומנת.</div>
       <div class="addbox">
         <label for="newco" style="font-weight:700;font-size:14px;display:block;margin-bottom:6px">הוספת חברות</label>
         <div class="row"><input type="text" id="newco" placeholder="מספר ח&quot;פ או שם חברה. אפשר כמה, מופרדים בפסיק"><button id="addbtn" type="button">הוספה</button></div>
@@ -240,9 +240,9 @@ function refresh(){document.getElementById('cnt').textContent=list.querySelector
  if(!list.querySelector('.item'))list.innerHTML='<div class="empty">עוד אין חברות ברשימה. הוסיפו מספר ח"פ או שם חברה למטה.</div>';}
 function row(c){var d=document.createElement('div');d.className='item';d.dataset.n=c.number;
  var last=c.last?'<span class="flag">🔔 נשלחה התראה · '+esc(c.last)+'</span>':'<span class="ok">לא נשלחה התראה</span>';
- d.innerHTML='<button class="star'+(c.starred?' on':'')+'" title="כוכב" aria-label="סימון בכוכב" aria-pressed="'+(!!c.starred)+'">&#9733;&#65038;</button><div class="i"><b>'+esc(c.name||('חברה '+c.number))+'</b><small>'+esc(c.number)+' · '+last+'</small></div><button class="del" type="button">מחיקה</button>';
- d.querySelector('.star').onclick=function(e){var b=e.currentTarget;var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);refresh();
-  call({action:'star',number:c.number,starred:on}).then(function(j){if(!j.ok)throw 0;toast(on?'סומנה בכוכב':'הכוכב הוסר');}).catch(function(){b.classList.toggle('on',!on);refresh();toast('השמירה נכשלה, נסו שוב');});};
+ d.innerHTML='<button class="star'+(c.starred?' on':'')+'" title="כוכב" aria-label="סימון בכוכב" aria-pressed="'+(!!c.starred)+'">'+(c.starred?'&#9733;':'&#9734;')+'&#65038;</button><div class="i"><b>'+esc(c.name||('חברה '+c.number))+'</b><small>'+esc(c.number)+' · '+last+'</small></div><button class="del" type="button">מחיקה</button>';
+ d.querySelector('.star').onclick=function(e){var b=e.currentTarget;var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.innerHTML=(on?'&#9733;':'&#9734;')+'&#65038;';b.disabled=true;refresh();
+  call({action:'star',number:c.number,starred:on}).then(function(j){if(!j.ok)throw 0;toast(on?'סומנה בכוכב':'הכוכב הוסר');}).catch(function(){b.classList.toggle('on',!on);b.setAttribute('aria-pressed',String(!on));b.innerHTML=(!on?'&#9733;':'&#9734;')+'&#65038;';refresh();toast('השמירה נכשלה, נסו שוב');}).then(function(){b.disabled=false;});};
  d.querySelector('.del').onclick=function(){d.remove();refresh();
   call({action:'del',number:c.number}).then(function(j){if(!j.ok)throw 0;toast('החברה הוסרה');}).catch(function(){list.appendChild(d);refresh();toast('ההסרה נכשלה, נסו שוב');});};
  return d;}
