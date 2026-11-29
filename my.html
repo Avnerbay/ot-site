@@ -85,8 +85,8 @@
   .stat b{display:block;font-size:22px}.stat small{color:var(--muted);font-size:12px}
   .item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 5px rgba(15,23,42,.05)}
   .item .i{flex:1}.item .i b{display:block;font-size:14.5px}.item .i small{color:var(--muted);font-size:12px}
-  .star{border:0;background:none;font-size:22px;cursor:pointer;line-height:1;filter:none;opacity:.55}
-  .star.on{filter:none;opacity:1}
+  .star{border:0;background:none;font-size:26px;cursor:pointer;line-height:1;color:#e9a4ab;opacity:1}
+  .star.on{color:#d7192d;opacity:1}
   .del{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:5px 9px;cursor:pointer;color:var(--muted);font-size:13px}
   .flag{font-size:11px;font-weight:800;border-radius:7px;padding:2px 8px;background:var(--rbg);color:var(--r)}
   .addbox{background:#fff;border-radius:12px;padding:12px;margin-top:14px;box-shadow:0 1px 5px rgba(15,23,42,.05)}
@@ -153,6 +153,7 @@
   </div>
   <div class="pb" id="pb">
     <a href="https://wa.me/972535275415?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%A9%D7%99%D7%A4%D7%95%D7%A8%20%D7%90%D7%95%20%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%90%D7%95%D7%AA%3A%20" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;color:#0B1F3A;font-weight:700">משוב והצעות בוואטסאפ</a>
+    <a href="mailto:tikbizzalerts@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%9C%D7%90%D7%95%D7%AA" style="display:inline-flex;align-items:center;min-height:44px;color:#0B1F3A;font-weight:700;margin-inline-start:16px">משוב והצעות במייל</a>
     <div class="msg" id="msg">טוען את הרשימה שלך…</div>
     <div id="main" style="display:none">
       <div class="stats">
@@ -238,7 +239,7 @@ function refresh(){document.getElementById('cnt').textContent=list.querySelector
  if(!list.querySelector('.item'))list.innerHTML='<div class="empty">עוד אין חברות ברשימה. הוסיפו מספר ח"פ או שם חברה למטה.</div>';}
 function row(c){var d=document.createElement('div');d.className='item';d.dataset.n=c.number;
  var last=c.last?'<span class="flag">🔔 נשלחה התראה · '+esc(c.last)+'</span>':'<span class="ok">לא נשלחה התראה</span>';
- d.innerHTML='<button class="star'+(c.starred?' on':'')+'" title="כוכב" aria-label="סימון בכוכב" aria-pressed="'+(!!c.starred)+'">⭐</button><div class="i"><b>'+esc(c.name||('חברה '+c.number))+'</b><small>'+esc(c.number)+' · '+last+'</small></div><button class="del" type="button">מחיקה</button>';
+ d.innerHTML='<button class="star'+(c.starred?' on':'')+'" title="כוכב" aria-label="סימון בכוכב" aria-pressed="'+(!!c.starred)+'">&#9733;&#65038;</button><div class="i"><b>'+esc(c.name||('חברה '+c.number))+'</b><small>'+esc(c.number)+' · '+last+'</small></div><button class="del" type="button">מחיקה</button>';
  d.querySelector('.star').onclick=function(e){var b=e.currentTarget;var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);refresh();
   call({action:'star',number:c.number,starred:on}).then(function(j){if(!j.ok)throw 0;toast(on?'סומנה בכוכב':'הכוכב הוסר');}).catch(function(){b.classList.toggle('on',!on);refresh();toast('השמירה נכשלה, נסו שוב');});};
  d.querySelector('.del').onclick=function(){d.remove();refresh();
