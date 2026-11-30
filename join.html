@@ -335,7 +335,7 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true
   else{h+='<h3>נרשמת. ברוכים הבאים לאות.</h3>';
    if(j.matched&&j.matched.length)h+='<p class="sub">'+(j.matched.length===1?'זיהינו ברשם החברות חברה אחת מהרשימה שלך:':'זיהינו ברשם החברות '+j.matched.length+' חברות מהרשימה שלך:')+'</p><ul>'+j.matched.map(function(m){return '<li>✓ '+esc(m)+'</li>';}).join('')+(j.missing||[]).map(function(m){return '<li class="miss">לא זוהתה: '+esc(m)+'. אפשר לתקן בעמוד הרשימה.</li>';}).join('')+'</ul>';
    else if(j.missing&&j.missing.length)h+='<ul>'+j.missing.map(function(m){return '<li class="miss">לא זוהתה: '+esc(m)+'. אפשר לתקן בעמוד הרשימה.</li>';}).join('')+'</ul>';
-   h+='<p class="sub">העדכון היומי הראשון יגיע מחר בשמונה בבוקר. התראה דחופה על חברה מהרשימה שלך תגיע מיד.</p>';
+   h+='<p class="sub">העדכון היומי נשלח לפי לוח הזמנים, בכפוף לזמינות המקור, המערכת וערוץ המסירה. התראה דחופה נשלחת לאחר קליטת האירוע ואימות ההתאמה לח״פ; זמן המסירה עשוי להשתנות.</p>';
    if(j.bot_link)h+='<div class="box"><b>נשאר צעד אחד לטלגרם:</b> לחיצה על הכפתור, ואז על "הפעל" בבוט.<br><a class="tgbtn" href="'+esc(j.bot_link)+'" target="_blank" rel="noopener">פתיחת הבוט בטלגרם</a></div>';
    if(j.wa_pending)h+='<div class="box">וואטסאפ זמין באות. אפשר לבדוק את הגדרת ערוץ ההתראות בעמוד הרשימה שלך.</div>';
    if(j.link)h+='<a class="ebtn" style="margin-top:14px" href="'+esc(j.link)+'">⚙️ לעמוד הרשימה שלי</a><div class="hint">שלחנו את הקישור גם למייל שלך.</div>';}
