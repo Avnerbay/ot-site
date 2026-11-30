@@ -13,6 +13,17 @@
 body{margin:0}
 a{color:#0B1F3A}a:hover{color:#13305a}
 button:focus-visible,a:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.home-service-list li.service-card-wide{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px}
+.home-service-list .service-card-copy{position:relative;z-index:1;flex:1 1 auto;max-width:78ch}
+.home-service-list .service-card-wide h3{font-size:22px}
+.home-service-list .service-card-wide p{margin-top:8px;font-size:16px}
+.home-service-list .service-cta{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:48px;padding:0 18px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none}
+.home-service-list .service-cta:hover{filter:brightness(.92);color:#fff}
+.home-service-list .feedback-actions{display:grid;grid-template-columns:repeat(3,minmax(0,132px));gap:10px;width:min(100%,414px);margin:0;flex:0 0 auto}
+.home-service-list .feedback-link{width:100%;box-sizing:border-box;white-space:nowrap;padding-inline:8px;font-size:14px}
+@media(max-width:820px){.home-service-list li.service-card-wide{grid-column:1/-1;padding:22px 20px}.home-service-list .feedback-actions{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,450px)}}
+@media(max-width:520px){.home-service-list li.service-card-wide{flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px}.home-service-list .service-card-copy{max-width:none}.home-service-list .service-cta{align-self:flex-start}.home-service-list .feedback-actions{width:100%;gap:7px}.home-service-list .feedback-link{font-size:13px;padding-inline:4px}}
+
 </style>
 
 <style>details summary{list-style-position:inside} .pnl[hidden]{display:none!important}</style>
@@ -108,8 +119,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #2563EB;outline-offset:2p
 <li><h3>בקשות והיתרי בנייה</h3><p>בקשות להיתר, הקלות והיתרים שניתנו, לפי הכיסוי ברשויות.</p></li>
 
 <li><h3>פנקס הקבלנים</h3><p>שינויים ברישום ובסיווג של קבלנים לפי הפרסום הרשמי.</p></li>
-<li><h3>עדכון ענפי יומי והתראות דחופות</h3><p>עדכונים לפי רשימת המעקב, התחום והאזור. בחירת וואטסאפ, טלגרם ומייל בטופס.</p></li>
-<li id="subscriber-feedback" tabindex="-1" style="scroll-margin-top:80px"><h3>הצעות לשיפור ודיווח על בעיות</h3><p>חסר לכם מקור מידע, זיהיתם בעיה או יש לכם רעיון שישפר את אות? כתבו לנו ישירות — כל פנייה נבדקת.</p><div class="feedback-actions"><a class="feedback-link feedback-wa" href="https://wa.me/972535275415?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%A9%D7%99%D7%A4%D7%95%D7%A8%20%D7%90%D7%95%20%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%90%D7%95%D7%AA%3A%20" target="_blank" rel="noopener noreferrer">משוב בוואטסאפ</a><a class="feedback-link feedback-telegram" href="https://t.me/biz_alerts_il2_bot" target="_blank" rel="noopener noreferrer">משוב בטלגרם</a><a class="feedback-link feedback-email" href="mailto:tikbizzalerts@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%9C%D7%90%D7%95%D7%AA">משוב במייל</a></div></li>
+<li class="service-card-wide"><div class="service-card-copy"><h3>עדכון ענפי יומי והתראות דחופות</h3><p>עדכונים לפי רשימת המעקב, התחום והאזור. בחירת וואטסאפ, טלגרם ומייל בטופס.</p></div><a class="service-cta" href="/join.html">בחירת ערוצי עדכון</a></li>
+<li class="service-card-wide" id="subscriber-feedback" tabindex="-1" style="scroll-margin-top:80px"><div class="service-card-copy"><h3>הצעות לשיפור ודיווח על בעיות</h3><p>חסר לכם מקור מידע, זיהיתם בעיה או יש לכם רעיון שישפר את אות? כתבו לנו ישירות — כל פנייה נבדקת.</p></div><div class="feedback-actions"><a class="feedback-link feedback-wa" aria-label="שליחת משוב בוואטסאפ" href="https://wa.me/972535275415?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%A9%D7%99%D7%A4%D7%95%D7%A8%20%D7%90%D7%95%20%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%90%D7%95%D7%AA%3A%20" target="_blank" rel="noopener noreferrer">וואטסאפ</a><a class="feedback-link feedback-telegram" aria-label="שליחת משוב בטלגרם" href="https://t.me/biz_alerts_il2_bot" target="_blank" rel="noopener noreferrer">טלגרם</a><a class="feedback-link feedback-email" aria-label="שליחת משוב במייל" href="mailto:tikbizzalerts@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%9C%D7%90%D7%95%D7%AA">מייל</a></div></li>
 </ol></div></section>
 <section id="plans" class="subscription-plans" aria-labelledby="plans-title">
   <h2 id="plans-title">מסלולי מנוי</h2>
