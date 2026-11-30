@@ -142,12 +142,22 @@
 </style>
 <link rel="stylesheet" href="/policies.css">
 <meta name="referrer" content="no-referrer">
+<style id="ot-logo-pulse">
+@keyframes ot-logo-dot-blink {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(225,29,46,0)); }
+  45%, 62% { opacity: .22; filter: drop-shadow(0 0 5px rgba(225,29,46,.8)); }
+}
+.logo-mark .logo-dot { animation: ot-logo-dot-blink 1.35s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark .logo-dot { animation: none; }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
 <div class="frame wide">
   <div class="ph">
-    <div class="lock"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#ffffff"/><rect x="122" y="292" width="58" height="114" rx="12" fill="#0B1F3A"/><rect x="208" y="236" width="58" height="170" rx="12" fill="#0B1F3A"/><rect x="294" y="196" width="58" height="210" rx="12" fill="#0B1F3A"/><circle cx="326" cy="140" r="27" fill="#E11D2E"/></svg><div class="w">אות</div></div>
+    <div class="lock"><svg class="logo-mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#ffffff"/><rect x="122" y="292" width="58" height="114" rx="12" fill="#0B1F3A"/><rect x="208" y="236" width="58" height="170" rx="12" fill="#0B1F3A"/><rect x="294" y="196" width="58" height="210" rx="12" fill="#0B1F3A"/><circle class="logo-dot" cx="326" cy="140" r="27" fill="#E11D2E"/></svg><div class="w">אות</div></div>
     <h2 id="hn">הרשימה שלי</h2><div class="s" id="hs">טוען…</div>
     <div class="chlist" id="chl"></div>
   </div>
