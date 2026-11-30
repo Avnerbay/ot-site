@@ -178,13 +178,23 @@
   @media(max-width:480px){.contact-grid{grid-template-columns:1fr}.form-section h2{font-size:18px}}
 </style>
 <link rel="stylesheet" href="/policies.css">
+<style id="ot-logo-pulse">
+@keyframes ot-logo-dot-blink {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(225,29,46,0)); }
+  45%, 62% { opacity: .22; filter: drop-shadow(0 0 5px rgba(225,29,46,.8)); }
+}
+.logo-mark .logo-dot { animation: ot-logo-dot-blink 1.35s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark .logo-dot { animation: none; }
+}
+</style>
 </head>
 <body>
 <a class="policy-skip" href="#main-content">דילוג לתוכן המרכזי</a>
 <div class="wrap">
 <main class="frame" id="main-content" tabindex="-1">
   <div class="fh">
-    <div class="lock"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0B1F3A"/><rect x="122" y="292" width="58" height="114" rx="12" fill="#fff"/><rect x="208" y="236" width="58" height="170" rx="12" fill="#fff"/><rect x="294" y="196" width="58" height="210" rx="12" fill="#fff"/><circle cx="326" cy="140" r="27" fill="#E11D2E"/><path d="M343.1 93 A50 50 0 0 1 373 157.1" fill="none" stroke="#E11D2E" stroke-width="14" stroke-linecap="round"/></svg><div class="w">אות</div></div>
+    <div class="lock"><svg class="logo-mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0B1F3A"/><rect x="122" y="292" width="58" height="114" rx="12" fill="#fff"/><rect x="208" y="236" width="58" height="170" rx="12" fill="#fff"/><rect x="294" y="196" width="58" height="210" rx="12" fill="#fff"/><circle class="logo-dot" cx="326" cy="140" r="27" fill="#E11D2E"/><path d="M343.1 93 A50 50 0 0 1 373 157.1" fill="none" stroke="#E11D2E" stroke-width="14" stroke-linecap="round"/></svg><div class="w">אות</div></div>
     <h1 class="slogan">מודיעין עסקי לענף הבנייה</h1>
   </div>
   <form id="f" novalidate>
@@ -330,7 +340,7 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true
  var sb=document.getElementById('sb'),se=document.getElementById('se');sb.disabled=true;sb.textContent='שולחים…';se.style.display='none';
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.ok){throw new Error(j&&j.error||'');}
-  var h='<div class="lock" style="justify-content:center"><svg viewBox="0 0 512 512" style="width:44px;height:44px"><rect width="512" height="512" rx="112" fill="#0B1F3A"/><rect x="122" y="292" width="58" height="114" rx="12" fill="#fff"/><rect x="208" y="236" width="58" height="170" rx="12" fill="#fff"/><rect x="294" y="196" width="58" height="210" rx="12" fill="#fff"/><circle cx="326" cy="140" r="27" fill="#E11D2E"/></svg></div>';
+  var h='<div class="lock" style="justify-content:center"><svg class="logo-mark" viewBox="0 0 512 512" style="width:44px;height:44px"><rect width="512" height="512" rx="112" fill="#0B1F3A"/><rect x="122" y="292" width="58" height="114" rx="12" fill="#fff"/><rect x="208" y="236" width="58" height="170" rx="12" fill="#fff"/><rect x="294" y="196" width="58" height="210" rx="12" fill="#fff"/><circle class="logo-dot" cx="326" cy="140" r="27" fill="#E11D2E"/></svg></div>';
   if(j.existing){h+='<h3>כבר נרשמת לאות</h3><p class="sub">שלחנו לכתובת '+esc(body.email)+' קישור לעמוד הרשימה שלך. שם אפשר להוסיף חברות ולעדכן תחומים.</p>';}
   else{h+='<h3>נרשמת. ברוכים הבאים לאות.</h3>';
    if(j.matched&&j.matched.length)h+='<p class="sub">'+(j.matched.length===1?'זיהינו ברשם החברות חברה אחת מהרשימה שלך:':'זיהינו ברשם החברות '+j.matched.length+' חברות מהרשימה שלך:')+'</p><ul>'+j.matched.map(function(m){return '<li>✓ '+esc(m)+'</li>';}).join('')+(j.missing||[]).map(function(m){return '<li class="miss">לא זוהתה: '+esc(m)+'. אפשר לתקן בעמוד הרשימה.</li>';}).join('')+'</ul>';
