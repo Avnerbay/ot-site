@@ -123,6 +123,33 @@ header>div>div:first-child>span:nth-of-type(1){font-size:34px!important}
   .logo-mark .logo-dot { animation: none; }
 }
 </style>
+<style id="ot-new-hero-banner">
+.home-hero .hero-layout>div:first-child>p:first-child{display:none}
+.home-hero h1{font-size:clamp(38px,6vw,72px);line-height:1.12;margin:8px 0 22px}
+.home-hero .hero-topic-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;max-width:1000px;margin:0 auto;padding:0;list-style:none;color:#e2eeff;font-size:18px;font-weight:500;line-height:1.8}
+.home-hero .hero-topic-list li{display:inline-flex;align-items:center;white-space:nowrap}
+.home-hero .hero-topic-list li:not(:last-child)::after{content:"★";color:var(--star-color);font-size:14px;line-height:1;margin-inline:12px}
+.home-hero .hero-topic-list li:nth-child(1){--star-color:#ff5968}
+.home-hero .hero-topic-list li:nth-child(2){--star-color:#f3bd55}
+.home-hero .hero-topic-list li:nth-child(3){--star-color:#47c4b8}
+.home-hero .hero-topic-list li:nth-child(4){--star-color:#69aaff}
+.home-hero .hero-topic-list li:nth-child(5){--star-color:#bf82ef}
+.home-hero .hero-topic-list li:nth-child(6){--star-color:#ff5968}
+.home-hero .hero-topic-list li:nth-child(7){--star-color:#f3bd55}
+.home-hero .hero-lead{max-width:68ch;margin:20px auto 0;font-size:20px;line-height:1.6}
+.home-hero .home-actions{justify-content:center;margin:26px auto 0}
+.home-hero .home-actions a.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:11px;background:#ef4444;color:#fff;text-decoration:none;font-size:18px;font-weight:800;box-shadow:0 8px 22px rgba(239,68,68,.24);transition:background .18s ease,transform .18s ease}
+.home-hero .home-actions a.hero-cta:hover{background:#dc3535;color:#fff;transform:translateY(-1px)}
+@media(max-width:640px){
+ .home-hero{padding-block:42px}
+ .home-hero h1{font-size:clamp(34px,9vw,46px);line-height:1.16;margin-block:8px 18px}
+ .home-hero .hero-topic-list{font-size:16px;line-height:1.9;column-gap:0}
+ .home-hero .hero-topic-list li:not(:last-child)::after{font-size:12px;margin-inline:8px}
+ .home-hero .hero-lead{font-size:17px;line-height:1.55;margin-top:16px}
+ .home-hero .home-actions{display:flex;grid-template-columns:none;width:auto;margin:20px auto 0}
+ .home-hero .home-actions a.hero-cta{width:auto;min-height:52px;padding-inline:24px;font-size:17px}
+}
+</style>
 </head>
 <body>
 <a class="policy-skip" href="#main-content">דילוג לתוכן המרכזי</a>
@@ -136,9 +163,12 @@ header>div>div:first-child>span:nth-of-type(1){font-size:34px!important}
 </header>
 <main id="main-content" tabindex="-1">
 <section class="home-hero"><div class="home-shell hero-layout"><div>
-<p>מודיעין עסקי לענף הבנייה</p><h1>לדעת לפני כולם.<br><span>לפעול לפני כולם.</span></h1>
-<p class="hero-lead">עקבו אחרי החברות שאיתן אתם עובדים, גלו מכרזי קרקע ותוכניות באזור שלכם ובחרו איך לקבל עדכונים.</p>
-<div class="home-actions"><a href="/join.html">חודש ניסיון ללא עלות</a><a href="#services">לכל השירותים</a><a href="#plans">למסלולים ומחירים</a></div>
+<h1>אות. לדעת לפני כולם.<br><span>לפעול לפני כולם.</span></h1>
+<ul class="hero-topic-list" aria-label="נושאי המעקב">
+<li>פשיטות רגל</li><li>כינוסי נכסים</li><li>הליכי פירוק</li><li>מכרזי קרקע</li><li>היתרי בנייה</li><li>תוכניות ותב״עות</li><li>עדכוני פנקס הקבלנים</li><li>פסקי דין</li>
+</ul>
+<p class="hero-lead">סיכונים והזדמנויות, בעלות חודשית סמלית.</p>
+<div class="home-actions"><a class="hero-cta" href="/join.html">הצטרפו עכשיו <span aria-hidden="true">⬅</span></a></div>
 </div></div></section>
 <section class="home-services" id="services"><div class="home-shell"><h2>שירותים למנויים</h2><ol class="home-service-list" role="list">
 <li><h3>מעקב חברות לפי ח״פ</h3><p>הוסיפו ספקים, לקוחות וקבלני משנה לרשימה אישית ישירות בטופס.</p></li>
