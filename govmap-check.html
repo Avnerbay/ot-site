@@ -26,6 +26,8 @@
     .results li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
     .results strong{display:block}
     .results small{color:var(--muted)}
+    .send-to-ot{display:block;margin-top:10px;background:#1769d1;padding:8px 14px;min-height:40px;font-size:15px}
+    .send-to-ot:disabled{background:#60758d}
     #map{height:460px;min-height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
     .foot{margin-top:16px;color:var(--muted);font-size:14px}
     @media(max-width:600px){main{width:calc(100% - 20px);margin-top:16px}.panel{padding:18px}form{grid-template-columns:1fr}button{width:100%}#map{height:360px}}
@@ -120,12 +122,45 @@
               const li = document.createElement("li");
               const title = document.createElement("strong");
               const detail = document.createElement("small");
+              const sendButton = document.createElement("button");
               title.textContent = item.text || "תוצאה ללא שם";
               detail.textContent = [item.type || "", item.centroid || ""].filter(Boolean).join(" · ");
-              li.append(title, detail);
+              sendButton.type = "button";
+              sendButton.className = "send-to-ot";
+              sendButton.textContent = "שלח תוצאה זו לתהליך אות";
+              sendButton.addEventListener("click", async function () {
+                sendButton.disabled = true;
+                sendButton.textContent = "שולח ל־n8n…";
+                status.textContent = "מעביר את התוצאה שנבחרה לתהליך הקליטה של אות…";
+                try {
+                  const forwardResponse = await fetch("/api/govmap-forward", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      searchText: searchText,
+                      result: {
+                        text: String(item.text || "").slice(0, 400),
+                        type: String(item.type || "").slice(0, 80),
+                        centroid: String(item.centroid || "").slice(0, 256)
+                      }
+                    })
+                  });
+                  const forwardResult = await forwardResponse.json();
+                  if (!forwardResponse.ok || !forwardResult.ok) {
+                    throw new Error(forwardResult.error || "תהליך הקליטה לא אישר קבלה.");
+                  }
+                  sendButton.textContent = "נקלט בתהליך אות";
+                  status.textContent = "תוצאת המיקום שנבחרה נקלטה ב־n8n. לא נשלחה התראת מנוי.";
+                } catch (forwardError) {
+                  sendButton.disabled = false;
+                  sendButton.textContent = "נסה שוב לשלוח לאות";
+                  status.textContent = "השליחה ל־n8n נכשלה: " + (forwardError.message || "שגיאה לא ידועה.");
+                }
+              });
+              li.append(title, detail, sendButton);
               results.appendChild(li);
             });
-            status.textContent = "התקבלו " + items.length + " תוצאות חיפוש מ־GOVMAP.";
+            status.textContent = "התקבלו " + items.length + " תוצאות חיפוש מ־GOVMAP. בחר תוצאה כדי להעביר אותה לאות.";
           } catch (error) {
             status.textContent = "החיפוש נכשל: " + (error.message || "שגיאה לא ידועה.");
           } finally {
