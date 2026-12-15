@@ -241,13 +241,13 @@
       <label class="chk"><input type="checkbox" id="mc"> אשמח לקבל עדכונים על השירות</label>
     </div>
     </section>
-    <button type="submit" class="submit" id="sb">הרשמה · חודש ראשון ללא עלות</button>
+    <button type="submit" class="submit" id="sb">הרשמה · 30 יום ללא עלות</button>
     <div class="srverr" id="se" role="alert"></div>
   </form>
   <section id="trial-terms" aria-labelledby="trial-terms-title" style="margin-top:16px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px">
-    <h2 id="trial-terms-title" style="margin:0 0 6px;font-size:16px">חודש ניסיון ללא עלות</h2>
-    <p style="margin:0">ההרשמה לחודש הניסיון אינה כוללת הזנת פרטי תשלום. המשך למנוי בתשלום מחייב בחירה ואישור תשלום.</p>
-    <h3>מחירים לאחר חודש הניסיון</h3>
+    <h2 id="trial-terms-title" style="margin:0 0 6px;font-size:16px">30 ימי ניסיון ללא עלות</h2>
+    <p style="margin:0">ההרשמה ל־30 ימי ניסיון אינה כוללת הזנת פרטי תשלום. המשך למנוי בתשלום מחייב בחירה ואישור תשלום.</p>
+    <h3>מחירים לאחר 30 ימי הניסיון</h3>
     <div class="plan-grid">
   <article class="plan-card">
     <h4>עד 25 חברות למעקב</h4>
@@ -350,7 +350,7 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true
    if(j.wa_pending)h+='<div class="box">וואטסאפ זמין באות. אפשר לבדוק את הגדרת ערוץ ההתראות בעמוד הרשימה שלך.</div>';
    if(j.link)h+='<a class="ebtn" style="margin-top:14px" href="'+esc(j.link)+'">⚙️ לעמוד הרשימה שלי</a><div class="hint">שלחנו את הקישור גם למייל שלך.</div>';}
   document.getElementById('f').style.display='none';var d=document.getElementById('done');d.innerHTML=h;d.style.display='block';window.scrollTo({top:0,behavior:'smooth'});
- }).catch(function(err){se.textContent=err.message||'משהו השתבש בשליחה. נסו שוב בעוד רגע.';se.style.display='block';sb.disabled=false;sb.textContent='הרשמה · חודש ראשון ללא עלות';});
+ }).catch(function(err){se.textContent=err.message||'משהו השתבש בשליחה. נסו שוב בעוד רגע.';se.style.display='block';sb.disabled=false;sb.textContent='הרשמה · 30 יום ללא עלות';});
 };
 </script>
 </body>
