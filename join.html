@@ -336,7 +336,7 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true
   channels:chs,wa_optin:chs.indexOf('w')>-1&&document.getElementById('wc').checked,business_sectors:bz,
   area:document.getElementById('a').value.trim(),
   companies:[].map.call(cos.querySelectorAll('input'),function(i){return i.value.trim();}).filter(Boolean),
-  consent_terms:true,consent_marketing:document.getElementById('mc').checked};
+  consent_terms:true,consent_notifications:document.getElementById('wc').checked,consent_marketing:document.getElementById('mc').checked};
  var sb=document.getElementById('sb'),se=document.getElementById('se');sb.disabled=true;sb.textContent='שולחים…';se.style.display='none';
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.ok){throw new Error(j&&j.error||'');}
