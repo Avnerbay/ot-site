@@ -256,13 +256,13 @@ function row(c){var d=document.createElement('div');d.className='item';d.dataset
  d.querySelector('.del').onclick=function(){d.remove();refresh();
   call({action:'del',number:c.number}).then(function(j){if(!j.ok)throw 0;toast('החברה הוסרה');}).catch(function(){list.appendChild(d);refresh();toast('ההסרה נכשלה, נסו שוב');});};
  return d;}
-function fail(t){document.getElementById('msg').innerHTML=t;document.getElementById('hs').textContent='';}
+function fail(t){document.getElementById('msg').textContent=t;document.getElementById('hs').textContent='';}
 if(!T)fail('הקישור לא שלם. פתחו את העמוד מהקישור שבמייל של אות.');
 else call({action:'me'}).then(function(j){
  if(!j.ok){fail(j.error||'הקישור לא תקין. פתחו את העמוד מהקישור שבמייל של אות.');return;}
  document.getElementById('hn').textContent='הרשימה של '+(j.full_name||'');
  document.getElementById('hs').textContent=j.business||'';
- document.getElementById('chl').innerHTML=(j.channels||[]).map(function(c){return '<span>'+(CHN[c]||c)+(c==='w'&&!j.wa_live?' · בקרוב':'')+'</span>';}).join('');
+ document.getElementById('chl').innerHTML=(j.channels||[]).map(function(c){return '<span>'+esc(CHN[c]||c)+(c==='w'&&!j.wa_live?' · בקרוב':'')+'</span>';}).join('');
  list.innerHTML='';(j.companies||[]).forEach(function(c){list.appendChild(row(c));});
  document.getElementById('ecnt').textContent=j.week_alerts||0;
  accBiz=makeAcc(document.getElementById('accBiz'),{init:j.business_sectors||[]});
