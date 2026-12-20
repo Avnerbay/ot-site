@@ -269,7 +269,7 @@ else call({action:'me'}).then(function(j){
  accTrk=makeAcc(document.getElementById('accTrk'),{track:true,init:j.tracking_sectors||[]});
  document.getElementById('msg').style.display='none';document.getElementById('main').style.display='block';refresh();
 }).catch(function(){fail('לא הצלחנו לטעון את הרשימה. נסו לרענן בעוד רגע.');});
-document.getElementById('copyb').onclick=function(){var s=new Set(accTrk.get());accBiz.get().forEach(function(x){s.add(x);});accTrk.set([].slice.call(s));toast('תחומי העסק הועתקו. לחצו על שמירה.');};
+document.getElementById('copyb').onclick=function(){var s=new Set(accTrk.get());accBiz.get().forEach(function(x){s.add(x);});accTrk.set(Array.from(s));toast('תחומי העסק הועתקו. לחצו על שמירה.');};
 document.getElementById('saveb').onclick=function(){var b=this;b.disabled=true;
  call({action:'sectors',business_sectors:accBiz.get(),tracking_sectors:accTrk.get()}).then(function(j){if(!j.ok)throw 0;var m=document.getElementById('saved');m.style.display='inline';setTimeout(function(){m.style.display='none';},2200);}).catch(function(){toast('השמירה נכשלה, נסו שוב');}).then(function(){b.disabled=false;});};
 document.getElementById('addbtn').onclick=function(){var b=this,inp=document.getElementById('newco'),err=document.getElementById('adderr');
