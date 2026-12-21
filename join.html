@@ -319,7 +319,8 @@ addRow();addRow();
 document.getElementById('addco').onclick=addRow;
 
 document.querySelectorAll('#ch .chip').forEach(function(c){c.onclick=function(){c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'));};});
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function safeLink(s){if(typeof s!=='string'||!s.trim())return '';try{var u=new URL(s,location.origin);return u.protocol==='https:'&&!u.username&&!u.password?esc(u.href):'';}catch(e){return '';}}
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true;
  document.querySelectorAll('[data-req]').forEach(function(f){var i=f.querySelector('input');var v=i.value.trim();var bad=!v;
   if(f.hasAttribute('data-phone'))bad=!/^05\d{8}$/.test(v.replace(/\D/g,''));
@@ -346,9 +347,9 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var ok=true
    if(j.matched&&j.matched.length)h+='<p class="sub">'+(j.matched.length===1?'זיהינו ברשם החברות חברה אחת מהרשימה שלך:':'זיהינו ברשם החברות '+j.matched.length+' חברות מהרשימה שלך:')+'</p><ul>'+j.matched.map(function(m){return '<li>✓ '+esc(m)+'</li>';}).join('')+(j.missing||[]).map(function(m){return '<li class="miss">לא זוהתה: '+esc(m)+'. אפשר לתקן בעמוד הרשימה.</li>';}).join('')+'</ul>';
    else if(j.missing&&j.missing.length)h+='<ul>'+j.missing.map(function(m){return '<li class="miss">לא זוהתה: '+esc(m)+'. אפשר לתקן בעמוד הרשימה.</li>';}).join('')+'</ul>';
    h+='<p class="sub">העדכון היומי נשלח לפי לוח הזמנים, בכפוף לזמינות המקור, המערכת וערוץ המסירה. התראה דחופה נשלחת לאחר קליטת האירוע ואימות ההתאמה לח״פ; זמן המסירה עשוי להשתנות.</p>';
-   if(j.bot_link)h+='<div class="box"><b>נשאר צעד אחד לטלגרם:</b> לחיצה על הכפתור, ואז על "הפעל" בבוט.<br><a class="tgbtn" href="'+esc(j.bot_link)+'" target="_blank" rel="noopener">פתיחת הבוט בטלגרם</a></div>';
+   if(safeLink(j.bot_link))h+='<div class="box"><b>נשאר צעד אחד לטלגרם:</b> לחיצה על הכפתור, ואז על "הפעל" בבוט.<br><a class="tgbtn" href="'+safeLink(j.bot_link)+'" target="_blank" rel="noopener">פתיחת הבוט בטלגרם</a></div>';
    if(j.wa_pending)h+='<div class="box">וואטסאפ זמין באות. אפשר לבדוק את הגדרת ערוץ ההתראות בעמוד הרשימה שלך.</div>';
-   if(j.link)h+='<a class="ebtn" style="margin-top:14px" href="'+esc(j.link)+'">⚙️ לעמוד הרשימה שלי</a><div class="hint">שלחנו את הקישור גם למייל שלך.</div>';}
+   if(safeLink(j.link))h+='<a class="ebtn" style="margin-top:14px" href="'+safeLink(j.link)+'">⚙️ לעמוד הרשימה שלי</a><div class="hint">שלחנו את הקישור גם למייל שלך.</div>';}
   document.getElementById('f').style.display='none';var d=document.getElementById('done');d.innerHTML=h;d.style.display='block';window.scrollTo({top:0,behavior:'smooth'});
  }).catch(function(err){se.textContent=err.message||'משהו השתבש בשליחה. נסו שוב בעוד רגע.';se.style.display='block';sb.disabled=false;sb.textContent='הרשמה · חודש ראשון ללא עלות';});
 };
